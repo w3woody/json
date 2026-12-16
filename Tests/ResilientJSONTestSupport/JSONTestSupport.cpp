@@ -46,7 +46,7 @@ namespace {
 class EventRecorderParser final : public JSONParserCore
 {
 public:
-	explicit			EventRecorderParser(JSONLexer &l) : JSONParserCore(l)
+	explicit		EventRecorderParser(JSONLexer &l) : JSONParserCore(l)
 					{
 					}
 
@@ -54,50 +54,50 @@ public:
 	 *	Runs the parse through the protected parseFile and reports whether
 	 *	the top-level parse completed.
 	 */
-	bool				runParse()
+	bool			runParse()
 					{
-					return parseFile();
+						return parseFile();
 					}
 
-	void				null() override
+	void			null() override
 					{
-					events.push_back("null");
+						events.push_back("null");
 					}
-	void				boolean(bool value) override
+	void			boolean(bool value) override
 					{
-					events.push_back(value ? "boolean:true" : "boolean:false");
+						events.push_back(value ? "boolean:true" : "boolean:false");
 					}
-	void				integer(int64_t value) override
+	void			integer(int64_t value) override
 					{
-					events.push_back("integer:" + std::to_string(value));
+						events.push_back("integer:" + std::to_string(value));
 					}
-	void				real(double value) override
+	void			real(double value) override
 					{
-					events.push_back("real:" + std::to_string(value));
+						events.push_back("real:" + std::to_string(value));
 					}
-	void				string(std::string &value) override
+	void			string(std::string &value) override
 					{
-					events.push_back("string:" + value);
+						events.push_back("string:" + value);
 					}
-	void				startArray() override
+	void			startArray() override
 					{
-					events.push_back("startArray");
+						events.push_back("startArray");
 					}
-	void				endArray() override
+	void			endArray() override
 					{
-					events.push_back("endArray");
+						events.push_back("endArray");
 					}
-	void				startObject() override
+	void			startObject() override
 					{
-					events.push_back("startObject");
+						events.push_back("startObject");
 					}
-	void				endObject() override
+	void			endObject() override
 					{
-					events.push_back("endObject");
+						events.push_back("endObject");
 					}
-	void				objectKey(std::string &value) override
+	void			objectKey(std::string &value) override
 					{
-					events.push_back("objectKey:" + value);
+						events.push_back("objectKey:" + value);
 					}
 
 	std::vector<std::string> events;
