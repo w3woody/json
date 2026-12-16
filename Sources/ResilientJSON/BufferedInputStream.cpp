@@ -80,6 +80,9 @@ Result<size_t> BufferedInputStream::read(void *buffer, size_t length)
 				if (bytesRead != 0) return bytesRead;
 				return Error::eof;
 			} else {
+				if (bytesRead != 0) {
+					return bytesRead;		// Don't discard a partial read
+				}							// just because we hit EOF
 				return val.error();
 			}
 		} else {
@@ -92,7 +95,12 @@ Result<size_t> BufferedInputStream::read(void *buffer, size_t length)
 		 */
 
 		auto val = input.read(buf.get(), bufferSize);
-		if (!val) return val.error();
+		if (!val) {
+			if (bytesRead != 0) {
+				return bytesRead;			// Don't discard a partial read
+			}								// just because we hit EOF
+			return val.error();
+		}
 
 		bufEnd = *val;
 

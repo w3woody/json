@@ -21,9 +21,19 @@ let package = Package(
                 .enableUpcomingFeature("ApproachableConcurrency"),
             ],
         ),
+        // C++ helpers for the test target. These exercise the parser
+        // extension point and the stream plumbing that Swift's C++
+        // interop cannot express directly: upcasts between stream
+        // classes, downcasts across the JSONNode hierarchy, and the
+        // fluent JSONBuilder interface.
+        .target(
+            name: "ResilientJSONTestSupport",
+            dependencies: ["ResilientJSON"],
+            path: "Tests/ResilientJSONTestSupport",
+        ),
         .testTarget(
             name: "ResilientJSONTests",
-            dependencies: ["ResilientJSON"],
+            dependencies: ["ResilientJSON", "ResilientJSONTestSupport"],
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency"),
                 .interoperabilityMode(.Cxx),

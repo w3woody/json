@@ -99,7 +99,12 @@ int16_t JSONLexer::readToken()
 	 */
 	
 	while (isspace(c = readChar())) ;
-	if (c == -1) return -1;			/* At EOF */
+	if (c == -1) {
+		lastToken = -1;		/* At EOF; clear lastToken so that a subsequent
+							 * pushToken() re-delivers EOF rather than a stale
+							 * token (which can recurse forever in the parser) */
+		return -1;
+	}
 	
 	/*
 	 *	Parse strings
