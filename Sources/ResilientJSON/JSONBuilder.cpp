@@ -103,6 +103,13 @@ JSONBuilder &JSONBuilder::value(const std::string &value)
 	return *this;
 }
 
+JSONBuilder &JSONBuilder::value(const char *value)
+{
+	std::shared_ptr<JSONString> s = std::make_shared<JSONString>(std::string(value));
+	add(s);
+	return *this;
+}
+
 JSONBuilder &JSONBuilder::value(int64_t value)
 {
 	std::shared_ptr<JSONNumber> n = std::make_shared<JSONNumber>(value);

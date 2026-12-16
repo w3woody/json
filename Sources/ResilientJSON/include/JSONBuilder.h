@@ -40,6 +40,7 @@ class JSONBuilder {
 		JSONBuilder				&key(const std::string &key);
 
 		JSONBuilder				&value(const std::string &value);
+		JSONBuilder				&value(const char *value);
 		JSONBuilder				&value(int64_t value);
 		JSONBuilder				&value(double value);
 		JSONBuilder				&value(bool value);
@@ -48,6 +49,10 @@ class JSONBuilder {
 		JSONBuilder				&put(const std::string &k, const std::string &v)
 		{
 			return key(k).value(v);
+		}
+		JSONBuilder				&put(const std::string &k, const char *v)
+		{
+			return key(k).value(std::string(v));
 		}
 		JSONBuilder				&put(const std::string &k, int64_t v)
 		{

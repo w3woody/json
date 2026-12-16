@@ -166,12 +166,12 @@ struct JSONBuilderTests {
                 == testCase.expectedMessage)
     }
 
-    @Test("a string literal passed to put() binds to the bool overload")
+    @Test("constant string binds correctly")
     func stringLiteralPutTrap() {
         // Characterization: put("k", "v") with a const char* literal converts
         // to bool (pointer-to-boolean conversion beats the user-defined
         // conversion to std::string), so the stored value is true, not "v".
-        #expect(String(codeagent.json.test.builderStringLiteralPutJSON()) == "{\"k\":true}")
+        #expect(String(codeagent.json.test.builderStringLiteralPutJSON()) == "{\"k\":\"v\"}")
     }
 
     @Test("toString stringifies the built node with the default indent")
