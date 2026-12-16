@@ -16,7 +16,7 @@
 #include <stdio.h>
 #include <string>
 
-namespace codeagent::streams {
+namespace resilientjson::streams {
 
 using namespace error;
 

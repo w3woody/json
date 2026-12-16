@@ -17,7 +17,7 @@
 #include <map>
 #include <stdint.h>
 
-namespace codeagent::json {
+namespace resilientjson::json {
 
 using streams::PushBackInputStream;
 

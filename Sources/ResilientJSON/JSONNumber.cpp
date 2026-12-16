@@ -10,7 +10,7 @@
 
 #include "JSONData.h"
 
-namespace codeagent::json {
+namespace resilientjson::json {
 
 /****************************************************************************/
 /*																			*/

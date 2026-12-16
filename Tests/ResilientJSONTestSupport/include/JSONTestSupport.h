@@ -16,14 +16,14 @@
 #include <memory>
 #include <string>
 
-namespace codeagent::json {
+namespace resilientjson::json {
 
 class JSONNode;
 class JSONNumber;
 
 }
 
-namespace codeagent::json::test {
+namespace resilientjson::json::test {
 
 /****************************************************************************/
 /*	Parsing: the SAX extension point and error reporting                    */

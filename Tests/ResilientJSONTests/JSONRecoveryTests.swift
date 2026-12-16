@@ -63,7 +63,7 @@ struct JSONRecoveryTests {
                      expectedJSON: "{\"a\":[1],\"b\":2}"),
     ])
     func recoveredInputs(_ testCase: RecoveryCase) throws {
-        #expect(String(codeagent.json.test.parseErrorLog(std.string(testCase.input)))
+        #expect(String(resilientjson.json.test.parseErrorLog(std.string(testCase.input)))
                 == testCase.expectedErrors)
         #expect(String(try parsedValue(testCase.input).asJSONString("")) == testCase.expectedJSON)
     }
@@ -71,14 +71,14 @@ struct JSONRecoveryTests {
     @Test("several errors accumulate in the order they are seen")
     func multipleErrors() throws {
         // A missing colon and a trailing comma in the same object.
-        #expect(String(codeagent.json.test.parseErrorLog("{\"a\" 1,}"))
+        #expect(String(resilientjson.json.test.parseErrorLog("{\"a\" 1,}"))
                 == "ObjMissingColon:1\nCloseObjAfterComma:1\n")
         #expect(String(try parsedValue("{\"a\" 1,}").asJSONString("")) == "{\"a\":1}")
     }
 
     @Test("errors report the line they occurred on")
     func errorLines() throws {
-        #expect(String(codeagent.json.test.parseErrorLog("{\n\"a\" 1\n}"))
+        #expect(String(resilientjson.json.test.parseErrorLog("{\n\"a\" 1\n}"))
                 == "ObjMissingColon:2\n")
     }
 
@@ -86,7 +86,7 @@ struct JSONRecoveryTests {
     func tokenContext() throws {
         // The stray comma in the array is skipped, reported, and parsing
         // continues with the values that follow it.
-        #expect(String(codeagent.json.test.parseErrorLog("[1,,2]"))
+        #expect(String(resilientjson.json.test.parseErrorLog("[1,,2]"))
                 == "UnexpectedToken:1:,\n")
         #expect(String(try parsedValue("[1,,2]").asJSONString("")) == "[1,2]")
     }
@@ -94,14 +94,14 @@ struct JSONRecoveryTests {
     @Test("a key whose value never arrives still closes its container")
     func missingValue() throws {
         #expect(String(try parsedValue("{\"a\": }").asJSONString("")) == "{}")
-        #expect(String(codeagent.json.test.parseErrorLog("{\"a\": }"))
+        #expect(String(resilientjson.json.test.parseErrorLog("{\"a\": }"))
                 == "UnexpectedToken:1:}\nUnexpectedEOF:1\nUnexpectedEOF:1\n")
     }
 
     @Test("inputs with no deliverable root produce no document at all")
     func unrecoverableInputs() {
         for input in ["", "   ", "foo", "}", "]", "bar baz"] {
-            #expect(codeagent.json.test.parseFails(std.string(input)),
+            #expect(resilientjson.json.test.parseFails(std.string(input)),
                     "expected parsing to fail for: \(input)")
         }
     }
@@ -115,7 +115,7 @@ struct JSONRecoveryTests {
 
     @Test("content trailing the root value is ignored")
     func trailingContent() throws {
-        #expect(!codeagent.json.test.parseFails(std.string("{\"a\": 1}}")))
+        #expect(!resilientjson.json.test.parseFails(std.string("{\"a\": 1}}")))
         #expect(String(try parsedValue("{\"a\": 1}}").asJSONString("")) == "{\"a\":1}")
 
         // The first top-level value wins; the rest of the stream is unread.

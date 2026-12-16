@@ -15,9 +15,9 @@
 #include "JSONData.h"
 #include "JSONErrors.h"
 
-namespace codeagent::json {
+namespace resilientjson::json {
 
-using codeagent::streams::PushBackInputStream;
+using resilientjson::streams::PushBackInputStream;
 
 /**
  * This tokenizes an input stream into JSON. This is a convenience function

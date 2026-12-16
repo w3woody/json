@@ -7,7 +7,7 @@
 
 #include "JSONLexer.h"
 
-namespace codeagent::json {
+namespace resilientjson::json {
 
 /****************************************************************************/
 /*																			*/

@@ -9,7 +9,7 @@
 #include "JSONParser.h"
 
 
-namespace codeagent::json {
+namespace resilientjson::json {
 
 /****************************************************************************/
 /*																			*/

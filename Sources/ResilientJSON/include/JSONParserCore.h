@@ -14,7 +14,7 @@
 #include "JSONLexer.h"
 #include "JSONErrors.h"
 
-namespace codeagent::json {
+namespace resilientjson::json {
 
 /**
  *	@class JSONParserCore

@@ -12,9 +12,9 @@
 #include "JSONLexer.h"
 #include "JSONParser.h"
 
-namespace codeagent::json {
+namespace resilientjson::json {
 
-using namespace codeagent::streams;
+using namespace resilientjson::streams;
 
 std::shared_ptr<const JSONNode> JSONTokenizer(PushBackInputStream &is)
 {

@@ -10,7 +10,7 @@
 
 #include "Errors.h"
 
-namespace codeagent::error {
+namespace resilientjson::error {
 
 
 std::string ErrorRecord::toString()

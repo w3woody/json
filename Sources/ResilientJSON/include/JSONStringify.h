@@ -13,7 +13,7 @@
 
 #include "JSONData.h"
 
-namespace codeagent::json {
+namespace resilientjson::json {
 
 /**
  * Formats a block of JSON

@@ -23,13 +23,13 @@
 #include "JSONTokenizer.h"
 #include "Streams.h"
 
-using codeagent::error::Error;
-using codeagent::error::ErrorRecord;
-using codeagent::streams::BufferedInputStream;
-using codeagent::streams::FileInputStream;
-using codeagent::streams::StringInputStream;
+using resilientjson::error::Error;
+using resilientjson::error::ErrorRecord;
+using resilientjson::streams::BufferedInputStream;
+using resilientjson::streams::FileInputStream;
+using resilientjson::streams::StringInputStream;
 
-namespace codeagent::json::test {
+namespace resilientjson::json::test {
 
 /****************************************************************************/
 /*	Parsing: the SAX extension point and error reporting                    */
@@ -218,7 +218,7 @@ std::string			captureBuilderError(BuilderViolation violation)
 			case BuilderViolation::missingKeyInObject: {
 				JSONBuilder b;
 				b.object();
-				b.value((int64_t) 1);
+				b.value(1);
 				break;
 			}
 			case BuilderViolation::multipleKeys: {
@@ -242,8 +242,8 @@ std::string			captureBuilderError(BuilderViolation violation)
 			}
 			case BuilderViolation::unbalancedInsert: {
 				JSONBuilder b;
-				b.value((int64_t) 1);
-				b.value((int64_t) 2);
+				b.value(1);
+				b.value(2);
 				break;
 			}
 			case BuilderViolation::unclosedContainer: {
@@ -265,7 +265,7 @@ std::shared_ptr<const JSONNode>
 	JSONBuilder builder;
 	builder.object()
 		.put("name", std::string("woody"))
-		.put("age", (int64_t) 42)
+		.put("age", 42)
 		.put("score", 9.5)
 		.put("active", true)
 		.putNull("pet")
@@ -282,18 +282,18 @@ std::shared_ptr<const JSONNode>
 	builder.object()
 		.key("list")
 		.array()
-			.value((int64_t) 1)
+			.value(1)
 			.value(std::string("two"))
 			.value(false)
 			.nullValue()
 			.object()
-				.put("deep", (int64_t) -7)
+				.put("deep", -7)
 				.put("ratio", 0.25)
 				.end()
 			.end()
 		.key("meta")
 		.object()
-			.put("version", (int64_t) 2)
+			.put("version", 2)
 			.put("beta", false)
 			.end()
 		.end();
@@ -313,7 +313,7 @@ std::string			builderToStringDefault()
 {
 	JSONBuilder builder;
 	builder.object()
-		.put("a", (int64_t) 1)
+		.put("a", 1)
 		.end();
 	return builder.toString();
 }
@@ -470,13 +470,13 @@ std::string			readFileReport(const std::string &path)
 
 std::string			posixErrorDescription(int posixCode)
 {
-	ErrorRecord record(Error::eof, codeagent::error::OSErrorType::posix, posixCode);
+	ErrorRecord record(Error::eof, resilientjson::error::OSErrorType::posix, posixCode);
 	return record.toString();
 }
 
 std::string			sslErrorDescription(int sslCode)
 {
-	ErrorRecord record(Error::sslNewFailure, codeagent::error::OSErrorType::ssl, sslCode);
+	ErrorRecord record(Error::sslNewFailure, resilientjson::error::OSErrorType::ssl, sslCode);
 	return record.toString();
 }
 
@@ -494,4 +494,4 @@ std::string			allErrorDescriptions()
 	return report;
 }
 
-} // namespace codeagent::json::test
+} // namespace resilientjson::json::test

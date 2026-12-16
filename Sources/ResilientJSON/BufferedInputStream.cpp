@@ -10,7 +10,7 @@
 
 #include "Streams.h"
 
-namespace codeagent::streams {
+namespace resilientjson::streams {
 
 /**
  * Reads from our stream using the underlying read buffer.

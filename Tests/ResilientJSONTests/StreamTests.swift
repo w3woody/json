@@ -14,7 +14,7 @@ struct StreamTests {
 
     @Test("readLine splits on LF, CRLF, and CR")
     func lineSeparators() {
-        #expect(String(codeagent.json.test.readLineReport("line1\nline2\r\nline3\r"))
+        #expect(String(resilientjson.json.test.readLineReport("line1\nline2\r\nline3\r"))
                 == "line1\nline2\nline3\nEOF\n")
     }
 
@@ -22,37 +22,37 @@ struct StreamTests {
     func unterminatedFinalLine() {
         // Characterization: readLine treats an unterminated line as an EOF
         // error, discarding the partial content.
-        #expect(String(codeagent.json.test.readLineReport("first\nsecond"))
+        #expect(String(resilientjson.json.test.readLineReport("first\nsecond"))
                 == "first\nEOF\n")
-        #expect(String(codeagent.json.test.readLineReport("only")) == "EOF\n")
-        #expect(String(codeagent.json.test.readLineReport("")) == "EOF\n")
+        #expect(String(resilientjson.json.test.readLineReport("only")) == "EOF\n")
+        #expect(String(resilientjson.json.test.readLineReport("")) == "EOF\n")
     }
 
     @Test("empty lines are preserved")
     func emptyLines() {
         // The "b" has no terminator, so it is lost with the final line.
-        #expect(String(codeagent.json.test.readLineReport("a\n\nb")) == "a\n\nEOF\n")
+        #expect(String(resilientjson.json.test.readLineReport("a\n\nb")) == "a\n\nEOF\n")
         // A lone CR terminates an empty line.
-        #expect(String(codeagent.json.test.readLineReport("a\r\rb")) == "a\n\nEOF\n")
+        #expect(String(resilientjson.json.test.readLineReport("a\r\rb")) == "a\n\nEOF\n")
     }
 
     @Test("buffered reads hand back chunks until the data ends")
     func bufferedChunks() {
         // Small chunks exercise the internal buffer path; the final partial
         // chunk still comes back even though the stream ends inside it.
-        #expect(String(codeagent.json.test.bufferedChunkReport("abcdefghij", 3))
+        #expect(String(resilientjson.json.test.bufferedChunkReport("abcdefghij", 3))
                 == "3,3,3,1|eof=1")
 
         // One read larger than the buffer goes straight to the underlying
         // stream; a chunk larger than the data still ends at the data.
         let big = String(repeating: "x", count: 5000)
-        #expect(String(codeagent.json.test.bufferedChunkReport(std.string(big), 5000))
+        #expect(String(resilientjson.json.test.bufferedChunkReport(std.string(big), 5000))
                 == "5000|eof=1")
-        #expect(String(codeagent.json.test.bufferedChunkReport("hello", 6000)) == "5|eof=1")
-        #expect(String(codeagent.json.test.bufferedChunkReport("hello", 4096)) == "5|eof=1")
+        #expect(String(resilientjson.json.test.bufferedChunkReport("hello", 6000)) == "5|eof=1")
+        #expect(String(resilientjson.json.test.bufferedChunkReport("hello", 4096)) == "5|eof=1")
 
         // Empty data ends immediately.
-        #expect(String(codeagent.json.test.bufferedChunkReport("", 8)) == "|eof=1")
+        #expect(String(resilientjson.json.test.bufferedChunkReport("", 8)) == "|eof=1")
     }
 
     @Test("push-back unwinds LIFO, overflows at eight bytes, and reset clears state")
@@ -61,7 +61,7 @@ struct StreamTests {
         // and rejects the ninth; after reset(), the next byte comes from the
         // underlying stream ("ignored" -> 'i'); drained bytes come back
         // through read() as well.
-        #expect(String(codeagent.json.test.bufferedPushBackReport())
+        #expect(String(resilientjson.json.test.bufferedPushBackReport())
                 == "readBack=CBA|accepted=8|overflow=Overflow in push back stream buffer|afterReset=i|drained=CBA|eof=0")
     }
 
@@ -71,7 +71,7 @@ struct StreamTests {
         try "hello streams".write(toFile: path, atomically: true, encoding: .utf8)
         defer { try? FileManager.default.removeItem(atPath: path) }
 
-        #expect(String(codeagent.json.test.readFileReport(std.string(path)))
+        #expect(String(resilientjson.json.test.readFileReport(std.string(path)))
                 == "hello streams|eof=1")
     }
 }
@@ -81,7 +81,7 @@ struct ErrorRecordTests {
 
     @Test("every error code has a description")
     func descriptions() {
-        let lines = String(codeagent.json.test.allErrorDescriptions()).split(separator: "\n")
+        let lines = String(resilientjson.json.test.allErrorDescriptions()).split(separator: "\n")
         #expect(lines.count == 24)
         #expect(lines[0] == "Success (And you should not see this.)")
         #expect(lines[1] == "EOF")
@@ -92,13 +92,13 @@ struct ErrorRecordTests {
 
     @Test("POSIX error codes are appended to the description")
     func posixSuffix() {
-        #expect(String(codeagent.json.test.posixErrorDescription(2))
+        #expect(String(resilientjson.json.test.posixErrorDescription(2))
                 == "EOF: POSIX error code 2")
     }
 
     @Test("SSL error codes are appended to the description")
     func sslSuffix() {
-        #expect(String(codeagent.json.test.sslErrorDescription(7))
+        #expect(String(resilientjson.json.test.sslErrorDescription(7))
                 == "OpenSSL function SSL_new failed: SSL error code 7")
     }
 }

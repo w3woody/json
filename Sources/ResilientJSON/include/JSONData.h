@@ -16,7 +16,7 @@
 #include <string>
 #include <map>
 
-namespace codeagent::json {
+namespace resilientjson::json {
 
 /****************************************************************************/
 /*																			*/
@@ -100,6 +100,14 @@ class JSONNumber: public JSONNode
                          * @param value Integer value to store
                          */
                         JSONNumber(int64_t value);
+
+						/**
+						 * @brief Constructor for all other integer types
+						 */
+						template<typename T,
+								 std::enable_if_t<std::is_integral_v<T> &&
+												  !std::is_same_v<T, bool>, int> = 0>
+						JSONNumber(T v) : JSONNumber(static_cast<int64_t>(v)) {}
 
                         /**
                          * @brief Constructor for floating-point value

@@ -55,7 +55,7 @@ struct ParserExtensionTests {
                   expectedLog: "parseResult:failed\n"),
     ])
     func eventLogs(_ testCase: EventCase) {
-        #expect(String(codeagent.json.test.parseEventLog(std.string(testCase.input)))
+        #expect(String(resilientjson.json.test.parseEventLog(std.string(testCase.input)))
                 == testCase.expectedLog)
     }
 }
@@ -98,7 +98,7 @@ struct JSONLexerTests {
                   expectedTrace: "String:unterminated\neof\n"),
     ])
     func tokenTraces(_ testCase: LexerCase) {
-        #expect(String(codeagent.json.test.lexTokenTrace(std.string(testCase.input)))
+        #expect(String(resilientjson.json.test.lexTokenTrace(std.string(testCase.input)))
                 == testCase.expectedTrace)
     }
 }

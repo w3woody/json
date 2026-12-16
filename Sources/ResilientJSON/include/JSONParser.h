@@ -14,7 +14,7 @@
 #include "JSONData.h"
 #include "JSONParserCore.h"
 
-namespace codeagent::json {
+namespace resilientjson::json {
 
 /**
  *	@class JSONParser

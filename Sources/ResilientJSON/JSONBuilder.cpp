@@ -14,7 +14,7 @@
 
 #include "JSONStringify.h"
 
-namespace codeagent::json {
+namespace resilientjson::json {
 
 /****************************************************************************/
 /*																			*/

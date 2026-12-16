@@ -13,7 +13,7 @@
 
 #include <string>
 
-namespace codeagent::json {
+namespace resilientjson::json {
 
 /**
  *	@brief Error codes for JSON parser errors

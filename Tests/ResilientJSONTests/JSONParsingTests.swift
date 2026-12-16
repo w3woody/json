@@ -156,34 +156,34 @@ struct JSONNumberTests {
 
     @Test("each constructor records its type")
     func typeTracking() {
-        #expect(String(codeagent.json.test.describeNumber(codeagent.json.JSONNumber(Int64(5)))) == "integer")
-        #expect(String(codeagent.json.test.describeNumber(codeagent.json.JSONNumber(2.5))) == "real")
-        #expect(String(codeagent.json.test.describeNumber(codeagent.json.JSONNumber(true))) == "boolean")
-        #expect(String(codeagent.json.test.describeNumber(codeagent.json.JSONNumber(false))) == "boolean")
+        #expect(String(resilientjson.json.test.describeNumber(resilientjson.json.JSONNumber(Int64(5)))) == "integer")
+        #expect(String(resilientjson.json.test.describeNumber(resilientjson.json.JSONNumber(2.5))) == "real")
+        #expect(String(resilientjson.json.test.describeNumber(resilientjson.json.JSONNumber(true))) == "boolean")
+        #expect(String(resilientjson.json.test.describeNumber(resilientjson.json.JSONNumber(false))) == "boolean")
     }
 
     @Test("intValue, realValue, and boolValue cross-convert")
     func crossConversion() {
-        let integer = codeagent.json.JSONNumber(Int64(5))
+        let integer = resilientjson.json.JSONNumber(Int64(5))
         #expect(integer.realValue() == 5)
         #expect(integer.boolValue())
 
-        let real = codeagent.json.JSONNumber(2.5)
+        let real = resilientjson.json.JSONNumber(2.5)
         #expect(real.intValue() == 2)
         #expect(real.boolValue())
 
-        #expect(!codeagent.json.JSONNumber(Int64(0)).boolValue())
+        #expect(!resilientjson.json.JSONNumber(Int64(0)).boolValue())
 
-        let flag = codeagent.json.JSONNumber(true)
+        let flag = resilientjson.json.JSONNumber(true)
         #expect(flag.intValue() == 1)
         #expect(flag.realValue() == 1)
     }
 
     @Test("stringValue formats each type")
     func stringFormatting() {
-        #expect(String(codeagent.json.JSONNumber(Int64(5)).stringValue()) == "5")
-        #expect(String(codeagent.json.JSONNumber(2.5).stringValue()) == "2.500000")
-        #expect(String(codeagent.json.JSONNumber(true).stringValue()) == "true")
-        #expect(String(codeagent.json.JSONNumber(false).stringValue()) == "false")
+        #expect(String(resilientjson.json.JSONNumber(Int64(5)).stringValue()) == "5")
+        #expect(String(resilientjson.json.JSONNumber(2.5).stringValue()) == "2.500000")
+        #expect(String(resilientjson.json.JSONNumber(true).stringValue()) == "true")
+        #expect(String(resilientjson.json.JSONNumber(false).stringValue()) == "false")
     }
 }

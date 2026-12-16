@@ -16,7 +16,7 @@
 #include <variant>
 #include <string>
 
-namespace codeagent::error {
+namespace resilientjson::error {
 
 /**
  * @brief Error codes

@@ -10,7 +10,7 @@
 
 #include "Streams.h"
 
-namespace codeagent::streams {
+namespace resilientjson::streams {
 
 /**
  *	Reads the next line. That is, read the stream until we hit an
