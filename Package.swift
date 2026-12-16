@@ -26,6 +26,7 @@ let package = Package(
             dependencies: ["ResilientJSON"],
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency"),
+                .interoperabilityMode(.Cxx),
             ],
         ),
     ],
